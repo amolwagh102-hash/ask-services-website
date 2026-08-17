@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Services</title>
+</head>
+
+<body>
+<div id="mainPage">
+
+    <h1>Ask Services</h1>
+
+    <p>आपल्या सर्व ऑनलाइन सेवांसाठी एकाच ठिकाणी सुविधा उपलब्ध</p>
+
+
+<button onclick="showLogin()">Login</button>
+<button onclick="showRegister()">Register</button>
+
+<div id="loginBox" style="display:none;">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <br><br>
+    <input type="password" id="loginPassword" placeholder="Password">
+    <br><br>
+    <button onclick="loginUser()">Login</button>
+</div>
+
+<div id="registerBox" style="display:none;">
+    <h2>Register</h2>
+    <input type="email" id="registerEmail" placeholder="Email">
+    <br><br>
+    <input type="password" id="registerPassword" placeholder="Password">
+    <br><br>
+    <button onclick="registerUser()">Create Account</button>
+</div>
+</div>
+<div id="dashboard" style="display:none;">
+    <h2>Ask Services Dashboard</h2>
+    <p>आपल्या Ask Services मध्ये स्वागत आहे!</p>
+
+    <h3>👤 My Account</h3>
+    <p>आपले खाते</p>
+
+    <h3>💰 Wallet</h3>
+    <p>Balance: ₹0</p>
+    <button onclick="window.addMoney()">Add Money</button>
+    
+    <h3>📄 Services</h3>
+    <p>सेवा लवकरच येथे उपलब्ध होतील.</p>
+
+    <button onclick="location.reload()">Logout</button>
+</div>
+</body>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    increment
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC_-fCqQMeAcNtr7QncOo1cyYmmeF9N8Sc",
+    authDomain: "ask-services-37a7d.firebaseapp.com",
+    projectId: "ask-services-37a7d",
+    storageBucket: "ask-services-37a7d.firebasestorage.app",
+    messagingSenderId: "565936805200",
+    appId: "1:565936805200:web:a27ae1ef0e49ca32858855",
+    measurementId: "G-VTPSG6EHLX"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.showLogin = function() {
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("registerBox").style.display = "none";
+  };
+
+  window.showRegister = function() {
+    document.getElementById("registerBox").style.display = "block";
+    document.getElementById("loginBox").style.display = "none";
+  };
+
+  window.registerUser = async function() {
+    const email = document.getElementById("registerEmail").value;
+    const password = document.getElementById("registerPassword").value;
+
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      alert("Account तयार झाले!");
+    } catch (error) {
+      alert("Registration Error: " + error.message);
+    }
+  };
+
+  window.loginUser = async function() {
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("Login यशस्वी!");
+document.getElementById("mainPage").style.display = "none";
+document.getElementById("dashboard").style.display = "block";
+    } catch (error) {
+      alert("Login Error: " + error.message);
+    }
+  };
+window.addMoney = function() {
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.placeholder = "रक्कम टाका";
+
+    const payButton = document.createElement("button");
+    payButton.innerText = "पुढे जा";
+
+    document.getElementById("dashboard").appendChild(amount);
+    document.getElementById("dashboard").appendChild(payButton);
+
+    payButton.onclick = function() {
+        if (amount.value > 0) {
+            alert("₹" + amount.value + " रक्कम पुढील प्रक्रियेसाठी तयार आहे.");
+        } else {
+            alert("कृपया रक्कम टाका.");
+        }
+    };
+};
+</script>
+</html>
